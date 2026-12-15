@@ -1,8 +1,8 @@
 # Development Roadmap
 
-**Current status:** Phase 4 — Project Foundation (in progress); Phase 4.1 completed on 2026-11-27. Phase 4.2 — Backend and Development Foundation is next.
+**Current status:** Phase 4 — Project Foundation. Phase 4.1 completed on 2026-11-27. Phase 4.2 implemented and verified on 2026-12-15, pending project-owner review.
 
-**Current task:** Prepare Phase 4.2 — Backend and Development Foundation, following the completion of the [Phase 4.1 Project Foundation Plan](phase-4/01-project-foundation-plan.md).
+**Current task:** Review [Phase 4.2 — Backend and Development Foundation](phase-4/02-backend-development-foundation.md). Phase 5 starts only after that review closes the Phase 4 gate.
 
 This roadmap describes the intended sequence. Dates and completion status will be updated as work progresses; a phase is not complete until its deliverables have been reviewed.
 
@@ -45,8 +45,6 @@ This roadmap describes the intended sequence. Dates and completion status will b
 
 **Phase 3.5 complete:** Soft Productivity, desktop sidebar, compact mobile menu, desktop skill table/mobile cards, separate Create/Edit pages, responsive breakpoints, accessible dialogs, and loading/empty/error states are accepted.
 
-**Current task:** Review [Phase 4.1 Project Foundation Plan](phase-4/01-project-foundation-plan.md), then scaffold frontend/backend and verify local startup.
-
 **Deliverables:** accepted architecture overview, accepted data model, API specification, and wireframes.
 
 ## Phase 4 — Project Foundation
@@ -73,17 +71,17 @@ This roadmap describes the intended sequence. Dates and completion status will b
 
 ### Phase 4.2 — Backend and Development Foundation
 
-- [ ] Configure centralized backend application settings.
-- [ ] Integrate environment variables into application configuration.
-- [ ] Configure database connection and session management.
-- [ ] Initialize SQLAlchemy and Alembic migration infrastructure.
-- [ ] Establish baseline API error handling.
-- [ ] Establish code formatting conventions.
-- [ ] Verify database connectivity and migration workflow.
-- [ ] Document reproducible development setup.
-- [ ] Review and verify Phase 4 completion criteria.
+- [x] Configure centralized backend application settings.
+- [x] Integrate environment variables into application configuration.
+- [x] Configure database connection and session management.
+- [x] Initialize SQLAlchemy and Alembic migration infrastructure.
+- [x] Establish baseline API error handling.
+- [x] Establish code formatting conventions.
+- [x] Verify database connectivity and migration workflow.
+- [x] Document reproducible development setup.
+- [x] Review and verify Phase 4 completion criteria.
 
-**Status:** Not started.
+**Status:** Implemented and verified on 2026-12-15; pending project-owner review. Verification record: [Phase 4.2 — Backend and Development Foundation](phase-4/02-backend-development-foundation.md).
 
 **Deliverables:** Configured backend infrastructure, database migration foundation, consistent error handling, and reproducible development conventions.
 
