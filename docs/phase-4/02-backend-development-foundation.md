@@ -50,7 +50,7 @@ The project owner's earlier Phase 4.1 checks were on Windows/PowerShell; the com
 | Production guard | `APP_ENV=production` with weak secret | Start-up refused; secret not shown in the error |
 | Dependency audit | `pip-audit --skip-editable` | No known vulnerabilities found |
 | Frontend regression | `npm ci && npm run typecheck && npm run lint && npm run build` | All passed (frontend unchanged in this phase) |
-| Clean-clone setup | Follow `backend/README.md` steps 1 to 5 in a fresh clone | See pull request description |
+| Clean-clone setup | Fresh `git clone`, then `backend/README.md` steps 1 to 5 with a generated secret | Install, `app.db.check`, `alembic upgrade head` (`0001_baseline (head)`), `alembic check`, 27 tests, Ruff, `/health` 200 and `/docs` 200; working tree stayed clean |
 
 ## Phase 4 completion criteria review
 
