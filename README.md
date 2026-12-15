@@ -4,8 +4,8 @@
 
 SkillTrack is a personal skill development tracker designed to help learners organize their skills, set learning goals, and monitor progress in one place.
 
-> **Project status:** Planning and requirements definition  
-> This repository is being developed as a portfolio project. Features described below are planned and are not yet implemented.
+> **Project status:** Phase 4 — Project Foundation (frontend and backend scaffolds, backend configuration, database migrations, and error handling are in place)  
+> This repository is being developed as a portfolio project. The product features described below are planned and are not yet implemented.
 
 ## Why SkillTrack?
 
@@ -43,6 +43,7 @@ The MVP focuses on individual learners. Social features, team collaboration, AI 
 - [Requirements](docs/requirements.md) — functional and non-functional requirements, business rules, and acceptance criteria
 - [Roadmap](docs/roadmap.md) — planned development phases and milestones
 - [Decision Log](docs/decisions.md) — key technical and product decisions with their rationale
+- [Backend Setup](backend/README.md) — install, environment variables, database migrations, and code conventions
 
 ## Development Principles
 
@@ -54,7 +55,7 @@ The MVP focuses on individual learners. Social features, team collaboration, AI 
 
 ## Current Milestone
 
-The current milestone is to establish the project scope and requirements before moving on to use cases, user flows, architecture, and implementation.
+The current milestone is completing Phase 4 — Project Foundation before MVP implementation begins. See the [Roadmap](docs/roadmap.md) for status.
 
 ## License
 
