@@ -31,7 +31,7 @@ Infrastructure only. No domain models, authentication, or business endpoints (th
 **Environment:** Linux cloud container (fresh clone), Python 3.13.18, pip 26.3.1, Node.js 22.23.5, npm 10.9.9.  
 **Resolved packages:** FastAPI 0.168.1, Starlette 1.10.0, SQLAlchemy 2.1.10, Alembic 1.20.1, Pydantic 2.14.4, pydantic-settings 2.16.4, pytest 9.2.0, Ruff 0.17.7.
 
-The project owner's earlier Phase 4.1 checks were on Windows/PowerShell; the commands in `backend/README.md` include the PowerShell equivalents but were not re-run on Windows in this phase.
+These checks ran on Linux. The backend checks were repeated on Windows afterwards; see [Windows verification](#windows-verification).
 
 | Check | Command | Result |
 | --- | --- | --- |
@@ -51,6 +51,23 @@ The project owner's earlier Phase 4.1 checks were on Windows/PowerShell; the com
 | Dependency audit | `pip-audit --skip-editable` | No known vulnerabilities found |
 | Frontend regression | `npm ci && npm run typecheck && npm run lint && npm run build` | All passed (frontend unchanged in this phase) |
 | Clean-clone setup | Fresh `git clone`, then `backend/README.md` steps 1 to 5 with a generated secret | Install, `app.db.check`, `alembic upgrade head` (`0001_baseline (head)`), `alembic check`, 27 tests, Ruff, `/health` 200 and `/docs` 200; working tree stayed clean |
+
+### Windows verification
+
+**Date:** 2026-12-17  
+**Environment:** Windows 11, PowerShell 5.1, Python 3.13.2, Git with `core.autocrlf=true`, fresh local clone. Package versions match the list above.
+
+| Check | Result |
+| --- | --- |
+| Install with `py -3.13 -m venv .venv` | Succeeded |
+| `python -m pytest` | 27 passed |
+| `ruff check .` | All checks passed |
+| `ruff format --check .` | Failed before `.gitattributes` because Git checked files out with CRLF; 19 files already formatted after it |
+| `python -m app.db.check` | OK; an invalid path gives a clear failure message and exit status 1 |
+| `alembic` upgrade, downgrade, upgrade, `check` | All succeeded; no drift detected |
+| `uvicorn app.main:app` | `/health` 200, `/docs` 200, unknown path 404 with error envelope |
+
+The frontend checks were not repeated on Windows.
 
 ## Phase 4 completion criteria review
 
