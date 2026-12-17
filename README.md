@@ -4,7 +4,7 @@
 
 SkillTrack is a personal skill development tracker designed to help learners organize their skills, set learning goals, and monitor progress in one place.
 
-> **Project status:** Phase 5 — MVP Implementation. Registration, login, and logout work end to end (Phase 5.1, pending review); skill tracking and the dashboard are next.  
+> **Project status:** Phase 5 — MVP Implementation. Registration and login (Phase 5.1) and creating, viewing, editing, and deleting your own skills (Phase 5.2, pending review) work end to end; progress summaries, search, and filtering are next.  
 > This repository is being developed as a portfolio project. Features other than account access are planned and not yet implemented.
 
 ## Why SkillTrack?
