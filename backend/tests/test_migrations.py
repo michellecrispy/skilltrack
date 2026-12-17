@@ -51,6 +51,7 @@ def test_models_match_migrations(tmp_path: Path) -> None:
     from alembic.autogenerate import compare_metadata
     from alembic.migration import MigrationContext
 
+    import app.db.models  # noqa: F401 - registers every table
     from app.db.base import Base
 
     url = f"sqlite:///{tmp_path / 'drift.db'}"
@@ -60,5 +61,30 @@ def test_models_match_migrations(tmp_path: Path) -> None:
         with engine.connect() as conn:
             diff = compare_metadata(MigrationContext.configure(conn), Base.metadata)
         assert diff == []
+    finally:
+        engine.dispose()
+
+
+def test_head_creates_domain_tables_with_constraints(tmp_path: Path) -> None:
+    url = f"sqlite:///{tmp_path / 'domain.db'}"
+    command.upgrade(alembic_config(url), "head")
+    engine = create_db_engine(url)
+    try:
+        inspector = inspect(engine)
+        assert {"users", "user_sessions", "skills"} <= set(inspector.get_table_names())
+        assert inspector.get_unique_constraints("users")[0]["column_names"] == ["normalized_email"]
+        assert inspector.get_unique_constraints("user_sessions")[0]["column_names"] == [
+            "token_hash"
+        ]
+        session_fks = inspector.get_foreign_keys("user_sessions")
+        assert session_fks[0]["options"].get("ondelete") == "CASCADE"
+        skill_indexes = {index["name"] for index in inspector.get_indexes("skills")}
+        assert {"ix_skills_user_id", "ix_skills_user_id_category"} <= skill_indexes
+        checks = {check["name"] for check in inspector.get_check_constraints("skills")}
+        assert {
+            "ck_skills_progress_range",
+            "ck_skills_current_level_valid",
+            "ck_skills_target_level_valid",
+        } <= checks
     finally:
         engine.dispose()

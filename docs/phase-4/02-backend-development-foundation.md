@@ -1,6 +1,6 @@
 # Phase 4.2 — Backend and Development Foundation
 
-**Status:** Implemented and verified in a clean Linux environment on 2026-12-15. Awaiting project-owner review of the pull request.
+**Status:** Completed on 2026-12-15. Verified in a clean Linux environment, reviewed and merged by the project owner (PR #1). Windows verification followed on 2026-12-17 (PR #2).
 
 ## Scope
 
@@ -80,6 +80,8 @@ The frontend checks were not repeated on Windows.
 | Reproducible development conventions | `backend/README.md`, `.editorconfig`, Ruff config | Yes |
 
 ### Known limitations carried into Phase 5
+
+All five were resolved in [Phase 5.1](../phase-5/01-registration-and-authentication.md#phase-4-carry-overs).
 
 - No domain tables yet; the first Phase 5 migration adds them.
 - Request-body size limit (16 KiB, `413`) is specified but not enforced yet, because there are no body-accepting endpoints. Implement it with the first write endpoint.

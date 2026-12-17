@@ -1,8 +1,8 @@
 # Development Roadmap
 
-**Current status:** Phase 4 — Project Foundation. Phase 4.1 completed on 2026-11-27. Phase 4.2 implemented and verified on 2026-12-15, pending project-owner review.
+**Current status:** Phase 5 — MVP Implementation. Phase 4 completed on 2026-12-15. Phase 5.1 (registration and authentication) implemented and verified on 2026-12-17, pending project-owner review.
 
-**Current task:** Review [Phase 4.2 — Backend and Development Foundation](phase-4/02-backend-development-foundation.md). Phase 5 starts only after that review closes the Phase 4 gate.
+**Current task:** Review [Phase 5.1 — Registration and Authentication](phase-5/01-registration-and-authentication.md). Phase 5.2 (skill CRUD) starts after that review.
 
 This roadmap describes the intended sequence. Dates and completion status will be updated as work progresses; a phase is not complete until its deliverables have been reviewed.
 
@@ -81,15 +81,17 @@ This roadmap describes the intended sequence. Dates and completion status will b
 - [x] Document reproducible development setup.
 - [x] Review and verify Phase 4 completion criteria.
 
-**Status:** Implemented and verified on 2026-12-15; pending project-owner review. Verification record: [Phase 4.2 — Backend and Development Foundation](phase-4/02-backend-development-foundation.md).
+**Status:** Completed on 2026-12-15. Reviewed and merged by the project owner (PR #1); Windows setup verification followed in PR #2. Verification record: [Phase 4.2 — Backend and Development Foundation](phase-4/02-backend-development-foundation.md).
 
 **Deliverables:** Configured backend infrastructure, database migration foundation, consistent error handling, and reproducible development conventions.
 
-**Phase 4 completion gate:** Both Phase 4.1 and Phase 4.2 must be completed and verified before proceeding to Phase 5 — MVP Implementation.
+**Phase 4 completion gate:** Both Phase 4.1 and Phase 4.2 must be completed and verified before proceeding to Phase 5 — MVP Implementation. **Gate closed on 2026-12-15.**
 
 ## Phase 5 — MVP Implementation
 
-- [ ] Implement registration and authentication
+Each item below is delivered as one sub-phase (5.1, 5.2, ...) with its own verification record in `docs/phase-5/`.
+
+- [x] Phase 5.1 — Implement registration and authentication
 - [ ] Implement secure, user-owned skill CRUD
 - [ ] Implement categories, proficiency levels, goals, and deadlines
 - [ ] Implement progress tracking and dashboard summaries
@@ -98,6 +100,17 @@ This roadmap describes the intended sequence. Dates and completion status will b
 - [ ] Review accessibility, validation, and responsive behavior
 
 **Deliverables:** tested MVP ready for deployment.
+
+### Phase 5.1 — Registration and Authentication
+
+- [x] Close Phase 4 carry-overs: domain tables and migration, 16 KiB request-body limit (`413`), `pip-audit` as a dev dependency, hashed Python lockfiles, and Prettier for the frontend.
+- [x] Register, log in, log out, and read the current user through `/api/v1/auth`.
+- [x] Server-side sessions with hashed tokens, seven-day inactivity lifetime, and refresh on use.
+- [x] CSRF token and trusted-origin checks; authentication rate limits.
+- [x] Login and Register pages, protected-route guard, and sign-out in the frontend.
+- [x] Verify with automated tests and an end-to-end browser run.
+
+**Status:** Implemented and verified on 2026-12-17; pending project-owner review. Verification record: [Phase 5.1 — Registration and Authentication](phase-5/01-registration-and-authentication.md).
 
 ## Phase 6 — Deployment and Portfolio Polish
 
