@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ApiRequestError } from "../../app/api";
 import { AuthLayout } from "./AuthLayout";
-import { FormField } from "./FormField";
+import { FormField } from "../../components/FormField";
 import { safeRedirectPath } from "./safeRedirect";
 import { useAuth } from "./useAuth";
 

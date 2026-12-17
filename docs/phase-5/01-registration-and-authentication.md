@@ -1,6 +1,6 @@
 # Phase 5.1 — Registration and Authentication
 
-**Status:** Implemented and verified in a Linux cloud environment on 2026-12-17. Awaiting project-owner review of the pull request.
+**Status:** Completed on 2026-12-17. Implemented and verified in a Linux cloud environment; reviewed and merged by the project owner (PR #3).
 
 ## Scope
 
@@ -36,7 +36,7 @@ The first Phase 5 roadmap item, "Implement registration and authentication", end
 - **CSRF token** = HMAC-SHA256(`SESSION_SECRET`, session token hash). It is bound to one session, differs from the session token, is not stored, and is compared in constant time. `/auth/login` and `/auth/me` return it.
 - **Order of checks for `POST /auth/logout`:** no live session gives `401` and clears the cookie; a live session with a bad or missing CSRF token or an untrusted `Origin` gives `403` and keeps the session.
 - **Rate limits** follow API specification section 10: register 5 per IP, login 10 per IP, and 5 failed logins per normalized email (unknown emails included) per 15 minutes, with `429 rate_limited` and `Retry-After`. Blocked attempts are not counted. The store is in memory, which is enough for one process; a multi-worker deployment needs a shared store (Phase 6).
-- **Frontend:** the Vite dev server proxies `/api` to the backend, so the session cookie is first-party. Login/Register follow the Phase 3.5 wireframes: labelled fields, a password visibility toggle, field errors linked with `aria-describedby`, generic sign-in errors, email kept and password cleared after a failed sign-in, Register redirecting to Login with a confirmation and no auto-login, guests sent to Login with a safe return path, and signed-in users sent from Login/Register to the Dashboard. The CSRF token lives in memory only. The Dashboard is a placeholder with sign-out until Phase 5.4.
+- **Frontend:** the Vite dev server proxies `/api` to the backend, so the session cookie is first-party. Login/Register follow the Phase 3.5 wireframes: labelled fields, a password visibility toggle, field errors linked with `aria-describedby`, generic sign-in errors, email kept and password cleared after a failed sign-in, Register redirecting to Login with a confirmation and no auto-login, guests sent to Login with a safe return path, and signed-in users sent from Login/Register to the Dashboard. The CSRF token lives in memory only. The Dashboard is a placeholder with sign-out until the dashboard sub-phase.
 
 ## Verification record
 

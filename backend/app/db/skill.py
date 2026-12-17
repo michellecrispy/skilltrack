@@ -1,6 +1,6 @@
 """Skill records owned by a user (data model section 3).
 
-The table is created with the other domain tables; the skill API arrives in a later sub-phase.
+The API lives in `app/api/v1/skills.py`; validation rules are in `app/schemas/skill.py`.
 """
 
 import uuid

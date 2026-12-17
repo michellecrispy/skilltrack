@@ -1,7 +1,12 @@
 # SkillTrack Frontend
 
-React + TypeScript + Vite client for SkillTrack. Phase 5.1 adds the Login and Register pages, a
-protected-route guard, and sign-out.
+React + TypeScript + Vite client for SkillTrack. Phase 5.1 added the Login and Register pages, a
+protected-route guard, and sign-out. Phase 5.2 adds the signed-in layout (sidebar on desktop, menu
+below 1024 px) and the skill pages: My Skills (`/skills`), Skill Detail (`/skills/:id`), Add Skill
+(`/skills/new`), and Edit Skill (`/skills/:id/edit`), with a delete confirmation dialog.
+
+Routes are defined in `src/app/router.tsx` with `createBrowserRouter`; a data router is needed for
+`useBlocker`, which asks before leaving a skill form with unsaved changes.
 
 ## Setup
 

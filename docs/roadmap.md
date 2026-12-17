@@ -1,8 +1,8 @@
 # Development Roadmap
 
-**Current status:** Phase 5 — MVP Implementation. Phase 4 completed on 2026-12-15. Phase 5.1 (registration and authentication) implemented and verified on 2026-12-17, pending project-owner review.
+**Current status:** Phase 5 — MVP Implementation. Phase 4 completed on 2026-12-15. Phase 5.1 (registration and authentication) completed on 2026-12-17. Phase 5.2 (skill CRUD) implemented and verified on 2026-12-17, pending project-owner review.
 
-**Current task:** Review [Phase 5.1 — Registration and Authentication](phase-5/01-registration-and-authentication.md). Phase 5.2 (skill CRUD) starts after that review.
+**Current task:** Review [Phase 5.2 — Secure, User-Owned Skill CRUD](phase-5/02-skill-crud.md). The next sub-phase starts after that review.
 
 This roadmap describes the intended sequence. Dates and completion status will be updated as work progresses; a phase is not complete until its deliverables have been reviewed.
 
@@ -92,7 +92,7 @@ This roadmap describes the intended sequence. Dates and completion status will b
 Each item below is delivered as one sub-phase (5.1, 5.2, ...) with its own verification record in `docs/phase-5/`.
 
 - [x] Phase 5.1 — Implement registration and authentication
-- [ ] Implement secure, user-owned skill CRUD
+- [x] Phase 5.2 — Implement secure, user-owned skill CRUD
 - [ ] Implement categories, proficiency levels, goals, and deadlines
 - [ ] Implement progress tracking and dashboard summaries
 - [ ] Implement search and category filtering
@@ -110,7 +110,18 @@ Each item below is delivered as one sub-phase (5.1, 5.2, ...) with its own verif
 - [x] Login and Register pages, protected-route guard, and sign-out in the frontend.
 - [x] Verify with automated tests and an end-to-end browser run.
 
-**Status:** Implemented and verified on 2026-12-17; pending project-owner review. Verification record: [Phase 5.1 — Registration and Authentication](phase-5/01-registration-and-authentication.md).
+**Status:** Completed on 2026-12-17. Reviewed and merged by the project owner (PR #3). Verification record: [Phase 5.1 — Registration and Authentication](phase-5/01-registration-and-authentication.md).
+
+### Phase 5.2 — Secure, User-Owned Skill CRUD
+
+- [x] `GET /api/v1/categories` with the fixed 11-category catalogue.
+- [x] Create, list (paginated), read, update, and permanently delete skills through `/api/v1/skills`, scoped to the signed-in user, with non-disclosing `404`s.
+- [x] Backend validation for every skill field (name, category, proficiency levels, learning goal, deadline, progress) and for pagination.
+- [x] CSRF token and trusted-origin checks on skill writes.
+- [x] Signed-in layout (sidebar and mobile menu) and the My Skills, Skill Detail, Add Skill, and Edit Skill pages with delete confirmation.
+- [x] Verify with automated tests and an end-to-end browser run.
+
+**Status:** Implemented and verified on 2026-12-17; pending project-owner review. Search and category filtering are not part of this sub-phase. Verification record: [Phase 5.2 — Secure, User-Owned Skill CRUD](phase-5/02-skill-crud.md).
 
 ## Phase 6 — Deployment and Portfolio Polish
 

@@ -2,7 +2,8 @@
 
 FastAPI service for SkillTrack: centralized settings, database sessions, Alembic migrations, the
 standard API error envelope (Phase 4.2), and account registration, login, logout, and
-server-side sessions (Phase 5.1). Skill CRUD and the dashboard arrive in later Phase 5 sub-phases.
+server-side sessions (Phase 5.1), and user-owned skill CRUD (Phase 5.2). Search, filtering, and the
+dashboard arrive in later Phase 5 sub-phases.
 
 ## Requirements
 
@@ -141,6 +142,28 @@ All endpoints live under `/api/v1/auth` (see the [API specification](../docs/pha
 Route code uses the dependencies in `app/api/deps.py`: `Authenticated` for safe methods and
 `AuthenticatedWrite` (session, origin, and CSRF checks) for `POST`, `PATCH`, and `DELETE`.
 
+
+## Skills and categories API
+
+Under `/api/v1` (see the [API specification](../docs/phase-3/04-api-specification.md), section 5).
+
+| Method and path | Success | Notes |
+| --- | --- | --- |
+| `GET /categories` | `200` `{items: [{key, label}]}` | Public. The fixed catalogue of 11 categories. |
+| `GET /skills?page=&page_size=` | `200` `{items, page, page_size, total}` | Newest first, then `id`. Default 20, maximum 100. |
+| `POST /skills` | `201` skill | Needs `X-CSRF-Token`. `progress` defaults to `0`, `deadline` to `null`. |
+| `GET /skills/{id}` | `200` skill | `404` when missing **or** owned by someone else. |
+| `PATCH /skills/{id}` | `200` skill | Needs `X-CSRF-Token`. Any non-empty subset; `deadline: null` clears it. |
+| `DELETE /skills/{id}` | `204` | Needs `X-CSRF-Token`. Permanent; a repeat gives `404`. |
+
+- **Ownership:** the owner always comes from the session; every query filters by it, and a
+  `user_id` field in a body is rejected as an unknown field.
+- **Validation** (`app/schemas/skill.py`): names (1–120) and learning goals (1–2,000) are trimmed
+  before the length check; `category` must be a catalogue key (`app/core/categories.py`); levels
+  are `beginner`, `intermediate`, `advanced`, `expert`; `deadline` is `YYYY-MM-DD` or `null`, past
+  dates allowed; `progress` is an integer 0–100, and booleans, fractions, and numeric strings are
+  rejected. Unknown fields, malformed ids, and bad page values give `422`.
+- Search (`q`) and category filtering are a later sub-phase.
 ## API error format
 
 Every error uses the envelope accepted in the API specification:

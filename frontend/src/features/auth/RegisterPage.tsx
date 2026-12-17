@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ApiRequestError, type FieldErrors } from "../../app/api";
 import { AuthLayout } from "./AuthLayout";
-import { FormField } from "./FormField";
+import { FormField } from "../../components/FormField";
 import { useAuth } from "./useAuth";
 
 const PASSWORD_MIN = 8;
