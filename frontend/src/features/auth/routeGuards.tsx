@@ -1,4 +1,5 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { safeRedirectPath } from "./safeRedirect";
 import { useAuth } from "./useAuth";
 
 function LoadingScreen() {
@@ -23,10 +24,15 @@ export function RequireAuth() {
   return <Outlet />;
 }
 
-/** Login and Register: signed-in users go to the Dashboard. */
+/**
+ * Login and Register: signed-in users go to the page they were heading to, else the Dashboard.
+ * This redirect also fires right after a successful sign-in, so it must honour the same
+ * return path as the Login page does.
+ */
 export function GuestOnly() {
   const { status } = useAuth();
+  const from = (useLocation().state as { from?: unknown } | null)?.from;
   if (status === "loading") return <LoadingScreen />;
-  if (status === "authenticated") return <Navigate to="/dashboard" replace />;
+  if (status === "authenticated") return <Navigate to={safeRedirectPath(from)} replace />;
   return <Outlet />;
 }
