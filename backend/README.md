@@ -20,6 +20,10 @@ python -m venv .venv
 python -m pip install -e ".[dev]"
 ```
 
+On Windows, `python` may point to an older version than 3.11, and the install then fails. Run `py -0p`
+to list the installed versions, then create the environment with a specific one, for example
+`py -3.13 -m venv .venv`. After activation, `python` uses that version.
+
 ## 2. Configure environment variables
 
 ```bash
