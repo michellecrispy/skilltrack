@@ -1,8 +1,8 @@
 # SkillTrack Backend
 
-FastAPI service for SkillTrack. Phase 4.2 provides the infrastructure only: centralized settings,
-database connection and session management, Alembic migrations, and the standard API error
-envelope. Authentication, skills, and other domain features arrive in Phase 5.
+FastAPI service for SkillTrack: centralized settings, database sessions, Alembic migrations, the
+standard API error envelope (Phase 4.2), and account registration, login, logout, and
+server-side sessions (Phase 5.1). Skill CRUD and the dashboard arrive in later Phase 5 sub-phases.
 
 ## Requirements
 
@@ -17,7 +17,18 @@ All commands below run from the `backend/` directory.
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux:        source .venv/bin/activate
-python -m pip install -e ".[dev]"
+python -m pip install --require-hashes -r requirements-dev.txt
+python -m pip install --no-deps -e .
+```
+
+`requirements-dev.txt` (and `requirements.txt` for runtime-only installs) pin every package with
+hashes for Python 3.11+ on Windows, macOS, and Linux, so every machine installs the same versions.
+`pyproject.toml` keeps the allowed version ranges. After changing a dependency there, regenerate
+both lockfiles with [uv](https://docs.astral.sh/uv/) (`python -m pip install uv`):
+
+```bash
+uv pip compile pyproject.toml --extra dev --universal --python-version 3.11 --generate-hashes -o requirements-dev.txt
+uv pip compile pyproject.toml --universal --python-version 3.11 --generate-hashes -o requirements.txt
 ```
 
 On Windows, `python` may point to an older version than 3.11, and the install then fails. Run `py -0p`
@@ -40,8 +51,14 @@ then from `.env` in the current directory. `.env` is ignored by Git.
 | `DATABASE_URL` | `sqlite:///./skilltrack.db` | SQLAlchemy URL. Relative SQLite paths resolve from the working directory. |
 | `DATABASE_ECHO` | `false` | Log SQL statements. |
 | `FRONTEND_ORIGIN` | `http://localhost:5173` | Trusted frontend origin(s) for credentialed CORS, comma-separated. `*` is rejected. |
-| `SESSION_SECRET` | none (required) | Server secret for session/CSRF work in Phase 5. |
+| `SESSION_SECRET` | none (required) | Server secret used to derive session-bound CSRF tokens. |
 | `SESSION_COOKIE_SECURE` | `false` | `Secure` cookie flag. Must be `true` in production. |
+| `SESSION_LIFETIME_DAYS` | `7` | Session inactivity lifetime; refreshed on each authenticated request. |
+| `MAX_REQUEST_BODY_BYTES` | `16384` | Larger request bodies get `413 payload_too_large`. |
+| `RATE_LIMIT_WINDOW_SECONDS` | `900` | Rolling window for the authentication rate limits. |
+| `REGISTER_LIMIT_PER_IP` | `5` | Registration attempts per client IP per window. |
+| `LOGIN_LIMIT_PER_IP` | `10` | Login attempts per client IP per window. |
+| `LOGIN_FAILURE_LIMIT_PER_EMAIL` | `5` | Failed logins per normalized email per window (unknown emails included). |
 
 With `APP_ENV=production` the app refuses to start if `SESSION_SECRET` is the example placeholder
 or shorter than 32 characters, or if `SESSION_COOKIE_SECURE` is not `true`. Validation errors never
@@ -71,7 +88,8 @@ alembic downgrade -1          # undo the latest revision
 ```
 
 Alembic reads `DATABASE_URL` through the same settings class as the app, so there is no URL in
-`alembic.ini`. The only revision so far is `0001_baseline`, which creates no tables.
+`alembic.ini`. Revisions: `0001_baseline` (empty) and `0002_domain_tables` (`users`,
+`user_sessions`, `skills`).
 
 Adding a schema change (Phase 5 onward):
 
@@ -93,6 +111,35 @@ uvicorn app.main:app --reload
 
 - Health check: <http://127.0.0.1:8000/health>
 - Swagger UI: <http://127.0.0.1:8000/docs>
+
+## Authentication API
+
+All endpoints live under `/api/v1/auth` (see the [API specification](../docs/phase-3/04-api-specification.md)).
+
+| Method and path | Success | Notes |
+| --- | --- | --- |
+| `POST /register` | `201` `{id, name, email}` | No session is started. `409` for a duplicate email (case-insensitive). |
+| `POST /login` | `200` `{user, csrf_token}` | Sets the `skilltrack_session` cookie. Same `401` for unknown email and wrong password. |
+| `POST /logout` | `204` | Needs `X-CSRF-Token`. Revokes only the current session and clears the cookie. |
+| `GET /me` | `200` `{user, csrf_token}` | `401` without a live session. Refreshes the seven-day window. |
+
+- **Passwords** are hashed with Argon2id (`argon2-cffi`). Registration accepts 8 to 128 characters
+  and never trims passwords.
+- **Sessions:** the cookie holds a random opaque token; the database stores only its SHA-256 hash.
+  The cookie is `HttpOnly`, `SameSite=Lax`, `Path=/api/v1`, and `Secure` when
+  `SESSION_COOKIE_SECURE=true`. A new token is issued on every login.
+- **CSRF:** the CSRF token is an HMAC of the session token hash keyed by `SESSION_SECRET`, so it is
+  bound to one session and never stored. State-changing authenticated requests need it in
+  `X-CSRF-Token` and an `Origin` listed in `FRONTEND_ORIGIN`; otherwise `403`. Register and login
+  check the `Origin` too.
+- **Rate limits** are kept in memory per process, which suits local development and a single
+  instance. Several workers or instances need a shared store. The client IP is the direct peer
+  address; `X-Forwarded-For` is ignored until a trusted proxy is configured.
+- **Body limit:** requests over 16 KiB get `413` before reaching any route, including chunked
+  uploads without `Content-Length`.
+
+Route code uses the dependencies in `app/api/deps.py`: `Authenticated` for safe methods and
+`AuthenticatedWrite` (session, origin, and CSRF checks) for `POST`, `PATCH`, and `DELETE`.
 
 ## API error format
 
@@ -121,6 +168,7 @@ Default codes: `bad_request`, `unauthorized`, `forbidden`, `not_found`, `method_
 ruff format .
 ruff check .
 python -m pytest
+pip-audit -r requirements-dev.txt --require-hashes --disable-pip   # known-vulnerability check
 ```
 
 ## Tests

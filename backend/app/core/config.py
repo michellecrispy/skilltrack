@@ -36,6 +36,19 @@ class Settings(BaseSettings):
     )
     session_secret: SecretStr
     session_cookie_secure: bool = False
+    session_cookie_name: str = "skilltrack_session"
+    # Narrow cookie path: the session cookie is only sent to the versioned API.
+    session_cookie_path: str = "/api/v1"
+    session_lifetime_days: int = Field(default=7, ge=1)
+
+    # Maximum accepted request body; larger requests get 413 `payload_too_large`.
+    max_request_body_bytes: int = Field(default=16 * 1024, ge=1024)
+
+    # Authentication rate limits (attempts per rolling window). See API spec section 10.
+    rate_limit_window_seconds: int = Field(default=15 * 60, ge=1)
+    register_limit_per_ip: int = Field(default=5, ge=1)
+    login_limit_per_ip: int = Field(default=10, ge=1)
+    login_failure_limit_per_email: int = Field(default=5, ge=1)
 
     @field_validator("frontend_origins", mode="before")
     @classmethod
